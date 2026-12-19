@@ -1,0 +1,10 @@
+[
+{"id":"FL1687","type":"FL","name":"Flood in Philippines ","alert":"GREEN","from":"2001-01-15T00:00:00","to":"2001-01-15T23:59:59","la":10.759,"lo":123.05,"severity":"Magnitude 2.93","url":"https://www.gdacs.org/report.aspx?eventid=1687&episodeid=1&eventtype=FL"},
+{"id":"FL1694","type":"FL","name":"Flood in Philippines","alert":"ORANGE","from":"2001-02-16T00:00:00","to":"2001-02-19T23:59:59","la":8.356,"lo":125.845,"severity":"Magnitude 4.38","url":"https://www.gdacs.org/report.aspx?eventid=1694&episodeid=1&eventtype=FL"},
+{"id":"FL1743","type":"FL","name":"Flood in Philippines","alert":"RED","from":"2001-07-01T00:00:00","to":"2001-07-19T23:59:59","la":22.909,"lo":110.999,"severity":"Magnitude 6.89","url":"https://www.gdacs.org/report.aspx?eventid=1743&episodeid=1&eventtype=FL"},
+{"id":"FL1777","type":"FL","name":"Flood in Philippines ","alert":"GREEN","from":"2001-08-12T00:00:00","to":"2001-08-14T23:59:59","la":7.799,"lo":122.872,"severity":"Magnitude 4.98","url":"https://www.gdacs.org/report.aspx?eventid=1777&episodeid=1&eventtype=FL"},
+{"id":"FL1808","type":"FL","name":"Flood in Philippines ","alert":"GREEN","from":"2001-10-10T00:00:00","to":"2001-10-10T23:59:59","la":6.961,"lo":122.076,"severity":"Magnitude 2.27","url":"https://www.gdacs.org/report.aspx?eventid=1808&episodeid=1&eventtype=FL"},
+{"id":"FL1822","type":"FL","name":"Flood in Philippines","alert":"ORANGE","from":"2001-11-06T00:00:00","to":"2001-11-09T23:59:59","la":9.177,"lo":124.709,"severity":"Magnitude 3.39","url":"https://www.gdacs.org/report.aspx?eventid=1822&episodeid=1&eventtype=FL"},
+{"id":"FL1827","type":"FL","name":"Flood in Philippines ","alert":"GREEN","from":"2001-11-19T00:00:00","to":"2001-11-21T23:59:59","la":10.212,"lo":122.957,"severity":"Magnitude 4.27","url":"https://www.gdacs.org/report.aspx?eventid=1827&episodeid=1&eventtype=FL"},
+{"id":"FL1834","type":"FL","name":"Flood in Philippines","alert":"GREEN","from":"2001-12-05T00:00:00","to":"2001-12-07T23:59:59","la":10.981,"lo":124.939,"severity":"Magnitude 3.93","url":"https://www.gdacs.org/report.aspx?eventid=1834&episodeid=1&eventtype=FL"}
+]

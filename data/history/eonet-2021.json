@@ -1,0 +1,6 @@
+[
+{"id":"EONET_5324","title":"Tropical Cyclone 03W","cat":"severeStorms","t":"2021-05-13T00:00:00Z","closed":"2021-05-19T00:00:00Z","la":7.2,"lo":129,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000781&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp0321.tcw"]},
+{"id":"EONET_5758","title":"Tropical Storm Lupit","cat":"severeStorms","t":"2021-08-03T18:00:00Z","closed":"2021-08-14T00:00:00Z","la":21,"lo":114.8,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000807&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp1321.tcw"]},
+{"id":"EONET_5916","title":"Tropical Storm Conson","cat":"severeStorms","t":"2021-09-06T06:00:00Z","closed":"2021-09-17T00:00:00Z","la":10.8,"lo":126.9,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000823&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp1821.tcw"]},
+{"id":"EONET_5947","title":"Tropical Storm Kompasu","cat":"severeStorms","t":"2021-10-10T06:00:00Z","closed":"2021-10-19T00:00:00Z","la":17.5,"lo":127.9,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000839&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp2421.tcw"]}
+]

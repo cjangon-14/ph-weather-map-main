@@ -1,0 +1,10 @@
+[
+{"id":"EONET_6040","title":"Taal Volcano, Philippines","cat":"volcanoes","t":"2022-03-26T10:59:55Z","closed":"2022-04-07T00:00:00Z","la":14.002,"lo":120.993,"sources":["https://volcano.si.edu/volcano.cfm?vn=273070"]},
+{"id":"EONET_6046","title":"Tropical Storm Megi","cat":"severeStorms","t":"2022-04-10T00:00:00Z","closed":"2022-04-16T00:00:00Z","la":11,"lo":125.9,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000879&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp0322.tcw"]},
+{"id":"EONET_6075","title":"Bulusan Volcano, Philipines","cat":"volcanoes","t":"2022-06-05T00:00:00Z","closed":"2022-07-05T00:00:00Z","la":12.769,"lo":124.056,"sources":["https://volcano.si.edu/volcano.cfm?vn=273010"]},
+{"id":"EONET_6096","title":"Typhoon Chaba","cat":"severeStorms","t":"2022-06-30T00:00:00Z","closed":"2022-07-07T00:00:00Z","la":15.6,"lo":115.2,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000891&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp0422.tcw"]},
+{"id":"EONET_6188","title":"Tropical Storm Ma-on","cat":"severeStorms","t":"2022-08-22T00:00:00Z","closed":"2022-08-27T00:00:00Z","la":16.2,"lo":124.6,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000905&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp1022.tcw"]},
+{"id":"EONET_6277","title":"Taal Volcano, Philippines","cat":"volcanoes","t":"2022-10-05T00:00:00Z","closed":"2022-11-04T00:00:00Z","la":14.002,"lo":120.993,"sources":["https://volcano.si.edu/volcano.cfm?vn=273070"]},
+{"id":"EONET_6279","title":"Typhoon Nesat","cat":"severeStorms","t":"2022-10-15T06:00:00Z","closed":"2022-10-25T00:00:00Z","la":18.6,"lo":124.1,"sources":["https://www.gdacs.org/Cyclones/report.aspx?eventid=1000937&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp2322.tcw"]},
+{"id":"EONET_6308","title":"Tropical Storm Pakhar","cat":"severeStorms","t":"2022-12-11T00:00:00Z","closed":"2022-12-17T00:00:00Z","la":16.8,"lo":125.7,"sources":["https://www.metoc.navy.mil/jtwc/products/wp2922.tcw"]}
+]

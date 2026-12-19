@@ -1,0 +1,6 @@
+[
+{"id":"EONET_6375","title":"Mayon Volcano, Philippines","cat":"volcanoes","t":"2023-06-14T00:00:00Z","closed":"2024-03-03T00:00:00Z","la":13.257,"lo":123.685,"sources":["https://volcano.si.edu/volcano.cfm?vn=273030"]},
+{"id":"EONET_6387","title":"Typhoon Talim","cat":"severeStorms","t":"2023-07-15T00:00:00Z","closed":"2023-07-23T00:00:00Z","la":17.7,"lo":118.3,"sources":["https://www.metoc.navy.mil/jtwc/products/wp0423.tcw"]},
+{"id":"EONET_6409","title":"Super Typhoon Saola","cat":"severeStorms","t":"2023-08-24T00:00:00Z","closed":"2023-09-08T00:00:00Z","la":20.1,"lo":124.9,"sources":["https://earthobservatory.nasa.gov/images/151787/typhoon-saola-swipes-chinas-coast","https://www.gdacs.org/report.aspx?eventid=1000999&episodeid=4&eventtype=TC","https://www.metoc.navy.mil/jtwc/products/wp0923.tcw"]},
+{"id":"EONET_6466","title":"Tropical Cyclone Jelawat","cat":"severeStorms","t":"2023-12-17T06:00:00Z","closed":"2023-12-23T00:00:00Z","la":7.1,"lo":128.9,"sources":["https://www.metoc.navy.mil/jtwc/products/wp1823.tcw"]}
+]

@@ -3,6 +3,7 @@
 // Run by .github/workflows/collect-history.yml; also runnable locally:
 //   node tools/collect-history.mjs            (last 7 days)
 //   node tools/collect-history.mjs --days 365 (backfill)
+//   node tools/collect-history.mjs --from 2000 (backfill year by year, to stay under API limits)
 // Each source is independent: one failing does not stop the others.
 // Files are only rewritten when their content changes, so quiet runs make no commit.
 
@@ -14,7 +15,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "data", "history");
 const argDays = process.argv.indexOf("--days");
 const DAYS = argDays > 0 ? Math.max(1, Number(process.argv[argDays + 1]) || 7) : 7;
-const since = new Date(Date.now() - DAYS * 86400e3);
+const argFrom = process.argv.indexOf("--from");
+const FROM = argFrom > 0 ? Number(process.argv[argFrom + 1]) : null;
+const now = new Date();
+const since = FROM ? new Date(Date.UTC(FROM, 0, 1)) : new Date(Date.now() - DAYS * 86400e3);
+// Time windows to query: one per calendar year with --from, otherwise a single window.
+const WINDOWS = FROM
+  ? Array.from({ length: now.getUTCFullYear() - FROM + 1 }, (_, i) => [new Date(Date.UTC(FROM + i, 0, 1)), new Date(Math.min(Date.UTC(FROM + i + 1, 0, 1), now))])
+  : [[since, now]];
 const isoDay = (d) => d.toISOString().slice(0, 10);
 
 // Same box the app uses for earthquakes (3–23N, 114–130E)
@@ -33,12 +41,16 @@ async function getJSON(url) {
 // ---- sources ---------------------------------------------------------------
 
 async function usgsQuakes() {
-  const q = new URLSearchParams({
-    format: "geojson", starttime: since.toISOString(), minmagnitude: "2.5", orderby: "time",
-    minlatitude: BOX.minLat, maxlatitude: BOX.maxLat, minlongitude: BOX.minLon, maxlongitude: BOX.maxLon,
-  });
-  const data = await getJSON(`https://earthquake.usgs.gov/fdsnws/event/1/query?${q}`);
-  return (data?.features ?? []).map((f) => {
+  const features = [];
+  for (const [start, end] of WINDOWS) {
+    const q = new URLSearchParams({
+      format: "geojson", starttime: start.toISOString(), endtime: end.toISOString(), minmagnitude: "2.5", orderby: "time",
+      minlatitude: BOX.minLat, maxlatitude: BOX.maxLat, minlongitude: BOX.minLon, maxlongitude: BOX.maxLon,
+    });
+    const data = await getJSON(`https://earthquake.usgs.gov/fdsnws/event/1/query?${q}`);
+    features.push(...(data?.features ?? []));
+  }
+  return features.map((f) => {
     const p = f.properties, [lo, la, d] = f.geometry.coordinates;
     return {
       id: f.id, t: new Date(p.time).toISOString(), m: p.mag, mt: p.magType, d: r4(d),
@@ -51,7 +63,7 @@ async function usgsQuakes() {
 async function eonetEvents() {
   // EONET bbox order: minLon,maxLat,maxLon,minLat
   const q = new URLSearchParams({
-    bbox: `${BOX.minLon},${BOX.maxLat},${BOX.maxLon},${BOX.minLat}`, status: "all", days: String(DAYS),
+    bbox: `${BOX.minLon},${BOX.maxLat},${BOX.maxLon},${BOX.minLat}`, status: "all", days: String(Math.ceil((now - since) / 86400e3)),
   });
   const data = await getJSON(`https://eonet.gsfc.nasa.gov/api/v3/events?${q}`);
   return (data?.events ?? []).map((e) => {
@@ -66,17 +78,20 @@ async function eonetEvents() {
 }
 
 async function gdacsEvents() {
-  const q = new URLSearchParams({
-    eventlist: "EQ;TC;FL;VO;DR;WF", alertlevel: "Green;Orange;Red", country: "Philippines", fromdate: isoDay(since), todate: isoDay(new Date()),
-  });
-  // SEARCH returns 100 events per page; read pages until a short one (capped at 30 pages).
+  // SEARCH returns 100 events per page; read pages until a short one (capped at 30 pages per window).
   const features = [];
-  for (let page = 1; page <= 30; page++) {
-    q.set("pagenumber", String(page));
-    const data = await getJSON(`https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?${q}`);
-    const batch = data?.features ?? [];
-    features.push(...batch);
-    if (batch.length < 100) break;
+  for (const [start, end] of WINDOWS) {
+    const q = new URLSearchParams({
+      eventlist: "EQ;TC;FL;VO;DR;WF", alertlevel: "Green;Orange;Red", country: "Philippines", fromdate: isoDay(start), todate: isoDay(end),
+    });
+    for (let page = 1; page <= 30; page++) {
+      q.set("pagenumber", String(page));
+      const data = await getJSON(`https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?${q}`);
+      const batch = data?.features ?? [];
+      features.push(...batch);
+      if (batch.length < 100) break;
+      if (page === 30) console.warn(`GDACS: page cap reached for ${isoDay(start)}–${isoDay(end)}`);
+    }
   }
   const seen = new Set();
   return features.filter((f) => { const k = f.properties.eventtype + f.properties.eventid; return !seen.has(k) && seen.add(k); }).map((f) => {

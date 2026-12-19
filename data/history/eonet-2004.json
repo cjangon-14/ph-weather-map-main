@@ -1,0 +1,5 @@
+[
+{"id":"EONET_1068","title":"Awu Volcano, Indonesia","cat":"volcanoes","t":"2004-06-02T00:00:00Z","closed":"2004-08-30T00:00:00Z","la":3.67,"lo":125.5,"sources":["http://volcano.si.edu/volcano.cfm?vn=267040"]},
+{"id":"EONET_2003","title":"Typhoon  #7","cat":"severeStorms","t":"2004-06-04T06:00:00Z","closed":"2004-06-16T00:00:00Z","la":15.7,"lo":116.6,"sources":["http://weather.unisys.com/hurricane/w_pacific/2004/7/track.dat"]},
+{"id":"EONET_1987","title":"Tropical Storm #24","cat":"severeStorms","t":"2004-09-10T18:00:00Z","closed":"2004-09-18T00:00:00Z","la":23,"lo":119.6,"sources":["http://weather.unisys.com/hurricane/w_pacific/2004/24/track.dat"]}
+]

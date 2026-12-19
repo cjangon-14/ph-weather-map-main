@@ -1,0 +1,8 @@
+[
+{"id":"EONET_1034","title":"Bulusan Volcano, Philippines","cat":"volcanoes","t":"2006-03-21T00:00:00Z","closed":"2006-06-28T00:00:00Z","la":12.77,"lo":124.05,"sources":["http://volcano.si.edu/volcano.cfm?vn=273010"]},
+{"id":"EONET_962","title":"Kanlaon Volcano, Philippines","cat":"volcanoes","t":"2006-06-03T00:00:00Z","closed":"2006-07-25T00:00:00Z","la":10.412,"lo":123.132,"sources":["http://volcano.si.edu/volcano.cfm?vn=272020"]},
+{"id":"EONET_1827","title":"Typhoon  #7","cat":"severeStorms","t":"2006-07-28T00:00:00Z","closed":"2006-08-10T00:00:00Z","la":12.5,"lo":130,"sources":["http://weather.unisys.com/hurricane/w_pacific/2006/7/track.dat"]},
+{"id":"EONET_1822","title":"Tropical Storm #12","cat":"severeStorms","t":"2006-08-13T06:00:00Z","closed":"2006-08-21T00:00:00Z","la":17,"lo":126.5,"sources":["http://weather.unisys.com/hurricane/w_pacific/2006/12/track.dat"]},
+{"id":"EONET_1819","title":"Typhoon  #18","cat":"severeStorms","t":"2006-09-25T06:00:00Z","closed":"2006-10-07T00:00:00Z","la":11.5,"lo":128.4,"sources":["http://weather.unisys.com/hurricane/w_pacific/2006/18/track.dat"]},
+{"id":"EONET_609","title":"Bulusan Volcano, Philippines","cat":"volcanoes","t":"2006-10-10T00:00:00Z","closed":"2007-10-04T00:00:00Z","la":12.77,"lo":124.05,"sources":["http://volcano.si.edu/volcano.cfm?vn=273010"]}
+]

@@ -1,0 +1,9 @@
+[
+{"id":"EONET_6522","title":"Tropical Cyclone Ewiniar","cat":"severeStorms","t":"2024-05-25T12:00:00Z","closed":"2024-06-05T00:00:00Z","la":13.5,"lo":122.2,"sources":["https://www.metoc.navy.mil/jtwc/products/wp0124.tcw"]},
+{"id":"EONET_8850","title":"Super Typhoon Gaemi","cat":"severeStorms","t":"2024-07-20T06:00:00Z","closed":"2024-07-30T00:00:00Z","la":15.7,"lo":128.3,"sources":["https://www.metoc.navy.mil/jtwc/products/wp0524.tcw"]},
+{"id":"EONET_10740","title":"Super Typhoon Yagi","cat":"severeStorms","t":"2024-09-01T12:00:00Z","closed":"2024-09-12T00:00:00Z","la":13.9,"lo":124.4,"sources":["https://www.metoc.navy.mil/jtwc/products/wp1224.tcw"]},
+{"id":"EONET_11380","title":"Super Typhoon Krathon","cat":"severeStorms","t":"2024-09-27T18:00:00Z","closed":"2024-10-08T00:00:00Z","la":19.5,"lo":126.1,"sources":["https://earthobservatory.nasa.gov/images/153408/typhoon-krathon-nears-taiwan","https://www.metoc.navy.mil/jtwc/products/wp2024.tcw"]},
+{"id":"EONET_11716","title":"Taal Volcano, Philippines","cat":"volcanoes","t":"2024-10-05T00:00:00Z","closed":"2024-12-31T00:00:00Z","la":14.0106,"lo":120.9975,"sources":["https://volcano.si.edu/volcano.cfm?vn=273070"]},
+{"id":"EONET_11847","title":"Kanlaon Volcano, Philippines","cat":"volcanoes","t":"2024-10-19T00:00:00Z","closed":"2025-07-03T00:00:00Z","la":10.4096,"lo":123.13,"sources":["https://volcano.si.edu/volcano.cfm?vn=272020"]},
+{"id":"EONET_11728","title":"Tropical Storm Trami","cat":"severeStorms","t":"2024-10-21T18:00:00Z","closed":"2024-11-02T00:00:00Z","la":13.1,"lo":128.2,"sources":["https://www.metoc.navy.mil/jtwc/products/wp2224.tcw"]}
+]

@@ -1,0 +1,10 @@
+[
+{"id":"EONET_2419","title":"Bulusan Volcano, Philippines","cat":"volcanoes","t":"2016-02-22T00:00:00Z","closed":"2016-02-22T00:00:00Z","la":12.77,"lo":124.05,"sources":["http://volcano.si.edu/volcano.cfm?vn=273010"]},
+{"id":"EONET_2457","title":"Tropical Storm Mirinae","cat":"severeStorms","t":"2016-07-25T12:00:00Z","closed":"2016-08-01T00:00:00Z","la":17.1,"lo":114.8,"sources":["http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1000279","http://weather.unisys.com/hurricane/w_pacific/2016/MIRINAE/track.dat"]},
+{"id":"EONET_2467","title":"Typhoon Nida","cat":"severeStorms","t":"2016-07-29T12:00:00Z","closed":"2016-08-07T00:00:00Z","la":12,"lo":127.2,"sources":["http://earthobservatory.nasa.gov/NaturalHazards/view.php?id=88491","http://weather.unisys.com/hurricane/w_pacific/2016/NIDA/track.dat"]},
+{"id":"EONET_2567","title":"Philippines Floods, August 2016","cat":"floods","t":"2016-08-13T00:00:00Z","closed":"2016-08-27T00:00:00Z","la":null,"lo":null,"sources":["http://reliefweb.int/disaster/fl-2016-000084-phl"]},
+{"id":"EONET_2572","title":"Typhoon Namtheun","cat":"severeStorms","t":"2016-08-31T12:00:00Z","closed":"2016-09-10T00:00:00Z","la":22,"lo":125.9,"sources":["http://weather.unisys.com/hurricane/w_pacific/2016/NAMTHEUN/track.dat"]},
+{"id":"EONET_2615","title":"Tropical Storm Aere","cat":"severeStorms","t":"2016-10-05T12:00:00Z","closed":"2016-10-18T00:00:00Z","la":19.5,"lo":123.5,"sources":["http://weather.unisys.com/hurricane/w_pacific/2016/AERE/track.dat"]},
+{"id":"EONET_2624","title":"Typhoon Sarika","cat":"severeStorms","t":"2016-10-12T12:00:00Z","closed":"2016-10-24T00:00:00Z","la":13.1,"lo":129.9,"sources":["http://reliefweb.int/disaster/tc-2016-000108-phl","http://weather.unisys.com/hurricane/w_pacific/2016/SARIKA/track.dat"]},
+{"id":"EONET_2670","title":"Tropical Storm Tokage","cat":"severeStorms","t":"2016-11-24T12:00:00Z","closed":"2016-12-03T00:00:00Z","la":10.3,"lo":125.8,"sources":["http://weather.unisys.com/hurricane/w_pacific/2016/TOKAGE/track.dat"]}
+]

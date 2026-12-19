@@ -98,7 +98,14 @@ Records go into yearly files in `data/history/`, with `index.json` listing which
 
 The **Archive** panel browses these files. You can pick the source and year, filter earthquakes by magnitude, see counts per month, and show the records on the map with dashed outlines. Everything in it is labelled as a historical record, not current activity.
 
-**Backfill:** on GitHub, open Actions → *Collect hazard history* → *Run workflow* and set `days` to `365`. Locally, run `node tools/collect-history.mjs --days 365`. The workflow needs *Settings → Actions → Workflow permissions* set to **Read and write** so it can commit.
+**Backfill:** the repository already holds records from 2000 onwards: about 18,400 earthquakes, 4,100 GDACS alerts and 190 NASA events, 6.4 MB in total. To rebuild them:
+
+- On GitHub: open Actions → *Collect hazard history* → *Run workflow* and set `from` to `2000`.
+- Locally: run `node tools/collect-history.mjs --from 2000`.
+
+`--from` queries one year at a time so it stays under the USGS limit of 20,000 events per request. `--days N` fetches a short recent window instead.
+
+Older years are less complete for small earthquakes. GDACS coverage starts around 2003. The workflow needs *Settings → Actions → Workflow permissions* set to **Read and write** so it can commit.
 
 ## Project layout
 

@@ -1,0 +1,12 @@
+[
+{"id":"EONET_4267","title":"Tropical Storm Danas","cat":"severeStorms","t":"2019-07-16T23:30:27Z","closed":"2019-07-21T00:00:00Z","la":17.3,"lo":123.5,"sources":["http://www.metoc.navy.mil/jtwc/products/wp0619.tcw"]},
+{"id":"EONET_4333","title":"Awu Volcano, Indonesia","cat":"volcanoes","t":"2019-08-04T00:00:00Z","closed":"2019-08-04T00:00:00Z","la":3.689,"lo":125.447,"sources":["http://volcano.si.edu/volcano.cfm?vn=267040"]},
+{"id":"EONET_4364","title":"Tropical Storm Bailu","cat":"severeStorms","t":"2019-08-21T00:00:00Z","closed":"2019-08-24T00:00:00Z","la":16.1,"lo":130,"sources":["http://www.metoc.navy.mil/jtwc/products/wp1219.tcw"]},
+{"id":"EONET_4379","title":"Tropical Storm Podul","cat":"severeStorms","t":"2019-08-27T00:00:00Z","closed":"2019-09-03T00:00:00Z","la":16.4,"lo":120.7,"sources":["http://www.metoc.navy.mil/jtwc/products/wp1319.tcw"]},
+{"id":"EONET_4388","title":"Typhoon Lingling","cat":"severeStorms","t":"2019-09-02T00:00:00Z","closed":"2019-09-12T00:00:00Z","la":16.8,"lo":125.1,"sources":["http://www.metoc.navy.mil/jtwc/products/wp1519.tcw"]},
+{"id":"EONET_4428","title":"Tropical Storm Tapah","cat":"severeStorms","t":"2019-09-19T00:00:00Z","closed":"2019-09-27T00:00:00Z","la":22.8,"lo":128,"sources":["http://www.metoc.navy.mil/jtwc/products/wp1819.tcw"]},
+{"id":"EONET_4463","title":"Tropical Storm Neoguri","cat":"severeStorms","t":"2019-10-17T00:00:00Z","closed":"2019-10-27T00:00:00Z","la":19.6,"lo":129.9,"sources":["http://www.metoc.navy.mil/jtwc/products/wp2119.tcw"]},
+{"id":"EONET_4495","title":"Typhoon Nakri","cat":"severeStorms","t":"2019-11-06T00:00:00Z","closed":"2019-11-15T00:00:00Z","la":13.2,"lo":116.4,"sources":["http://www.metoc.navy.mil/jtwc/products/wp2519.tcw"]},
+{"id":"EONET_4504","title":"Typhoon Kalmaegi","cat":"severeStorms","t":"2019-11-15T00:00:00Z","closed":"2019-11-25T00:00:00Z","la":15.9,"lo":126.1,"sources":["http://www.metoc.navy.mil/jtwc/products/wp2719.tcw"]},
+{"id":"EONET_4506","title":"Tropical Storm Fung-Wong","cat":"severeStorms","t":"2019-11-20T00:00:00Z","closed":"2019-11-28T00:00:00Z","la":16.4,"lo":128.4,"sources":["http://www.metoc.navy.mil/jtwc/products/wp2819.tcw"]}
+]

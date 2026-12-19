@@ -126,7 +126,7 @@ async function render(body) {
 
   const intro = h("div", { class: "callout" },
     h("b", {}, "Historical record. "),
-    "Events RescuePH has collected every 3 hours from USGS, NASA EONET and GDACS. This is not current activity, and gaps are possible if a collection run failed.");
+    "Past events from USGS, NASA EONET and GDACS, backfilled from 2000 and updated every 3 hours. This is not current activity. Older years are less complete for small quakes, and GDACS coverage starts around 2003.");
 
   if (state.year == null) {
     body.replaceChildren(intro, controls, stateBox("Nothing collected yet", "No records of this type have been archived so far."));

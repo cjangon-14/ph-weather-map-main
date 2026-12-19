@@ -1,0 +1,9 @@
+[
+{"id":"EONET_3404","title":"Mayon Volcano, Philippines","cat":"volcanoes","t":"2018-01-15T00:00:00Z","closed":"2018-07-14T00:00:00Z","la":13.257,"lo":123.685,"sources":["https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=91617","http://www.gdacs.org/report.aspx?eventtype=VO&eventid=510","https://disasterscharter.org/web/guest/-/volcano-in-philippines-activation-562-","https://reliefweb.int/disaster/vo-2018-000005-phl","http://volcano.si.edu/volcano.cfm?vn=273030"]},
+{"id":"EONET_3559","title":"Tropical Storm Maliksi","cat":"severeStorms","t":"2018-06-08T00:00:00Z","closed":"2018-06-16T00:00:00Z","la":17.6,"lo":127.6,"sources":["http://weather.unisys.com/file/24541/download?token=v7zwzfsi"]},
+{"id":"EONET_3580","title":"Tropical Storm Gaemi","cat":"severeStorms","t":"2018-06-14T06:00:00Z","closed":"2018-06-21T00:00:00Z","la":22,"lo":119.3,"sources":["http://weather.unisys.com/file/24555/download?token=H27VIz98"]},
+{"id":"EONET_3686","title":"Tropical Storm Son Tinh","cat":"severeStorms","t":"2018-07-15T12:00:00Z","closed":"2018-07-29T00:00:00Z","la":19.1,"lo":128,"sources":["http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1000469","http://www.metoc.navy.mil/jtwc/products/wp1118.tcw"]},
+{"id":"EONET_3853","title":"Tropical Storm Bebinca","cat":"severeStorms","t":"2018-08-07T12:00:00Z","closed":"2018-08-22T00:00:00Z","la":15.2,"lo":114,"sources":["http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1000485","http://www.metoc.navy.mil/jtwc/products/wp2018.tcw"]},
+{"id":"EONET_3955","title":"Tropical Storm Barijat","cat":"severeStorms","t":"2018-09-08T00:00:00Z","closed":"2018-09-18T00:00:00Z","la":19.9,"lo":121.1,"sources":["http://www.metoc.navy.mil/jtwc/products/wp2718.tcw"]},
+{"id":"EONET_4036","title":"Mayon Volcano, Philippines","cat":"volcanoes","t":"2018-11-08T00:00:00Z","closed":"2019-03-19T00:00:00Z","la":13.25,"lo":123.68,"sources":["http://volcano.si.edu/volcano.cfm?vn=273030"]}
+]
