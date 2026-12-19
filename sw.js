@@ -5,7 +5,7 @@
  * Map tiles are deliberately NOT cached here (provider usage policies); the browser's normal
  * HTTP cache still applies.
  */
-const VERSION = "rescueph-v2.1.0";
+const VERSION = "rescueph-v2.1.1";
 const SHELL = [
   "./", "index.html", "styles.css", "favicon.svg", "manifest.webmanifest",
   "js/app.js", "js/config.js", "js/map.js",
