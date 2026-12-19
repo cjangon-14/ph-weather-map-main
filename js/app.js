@@ -11,6 +11,7 @@ import { quakes } from "./layers/earthquakes.js";
 import { toast, openPanel, closeDossier } from "./ui/panels.js";
 import "./ui/search.js";
 import "./ui/drawer-panels.js";
+import "./ui/archive-panel.js";
 import "./ui/status.js";
 
 setBasemap(prefs.get("basemap", "field"));

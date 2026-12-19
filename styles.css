@@ -439,6 +439,16 @@ button.list-item:hover, .list-item.is-active { background: var(--paper-2); }
 .li-val { font: 500 13px var(--font-mono); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .li-val small { display: block; font-size: 10.5px; font-weight: 400; color: var(--on-paper-muted); }
 
+/* Archive panel */
+.archive-controls { display: grid; gap: 8px; margin: 4px 0 12px; }
+.archive-controls .seg { flex-wrap: wrap; }
+.archive-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+.archive-stats div { border: 1px solid var(--paper-line); padding: 8px; }
+.archive-stats b { display: block; font: 500 20px/1.1 var(--font-mono); }
+.archive-stats span { font: 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--on-paper-muted); }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 64px; margin: 0 0 4px; }
+.months i { display: block; background: var(--on-paper); min-height: 1px; }
+.months-axis { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; font: 9.5px var(--font-mono); color: var(--on-paper-muted); text-align: center; margin-bottom: 12px; }
 .region { border-bottom: 1px solid var(--paper-line); }
 .region > summary {
   list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 2px;

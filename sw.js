@@ -5,7 +5,7 @@
  * Map tiles are deliberately NOT cached here (provider usage policies); the browser's normal
  * HTTP cache still applies.
  */
-const VERSION = "rescueph-v2.0.0";
+const VERSION = "rescueph-v2.1.0";
 const SHELL = [
   "./", "index.html", "styles.css", "favicon.svg", "manifest.webmanifest",
   "js/app.js", "js/config.js", "js/map.js",
@@ -13,7 +13,7 @@ const SHELL = [
   "js/data/places.js", "js/data/weather-api.js", "js/data/saved.js",
   "js/layers/registry.js", "js/layers/weather.js", "js/layers/earthquakes.js", "js/layers/volcanoes.js",
   "js/layers/tsunami.js", "js/layers/cyclones.js", "js/layers/floods.js", "js/layers/radar.js", "js/layers/boundaries.js",
-  "js/ui/panels.js", "js/ui/search.js", "js/ui/drawer-panels.js", "js/ui/status.js", "js/ui/place-dossier.js", "js/ui/chart.js",
+  "js/ui/panels.js", "js/ui/search.js", "js/ui/drawer-panels.js", "js/ui/status.js", "js/ui/place-dossier.js", "js/ui/chart.js", "js/ui/archive-panel.js",
   "data/places.json", "data/provinces.geojson", "data/volcanoes.json",
 ];
 const CDN = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];

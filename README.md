@@ -86,6 +86,20 @@ GADM 4.1 boundaries are older than some recent changes, for example the 2022 spl
 
 `gadm41_PHL_3.json` (barangays, 24 MB) is not used by the app. You can remove it from the repository.
 
+## Hazard archive
+
+A GitHub Action (`.github/workflows/collect-history.yml`) runs `tools/collect-history.mjs` every 3 hours. It saves:
+
+- USGS earthquakes (M2.5+, Philippine box)
+- NASA EONET events (volcanoes, landslides, wildfires, storms)
+- GDACS alerts listed for the Philippines
+
+Records go into yearly files in `data/history/`, with `index.json` listing which years exist. Events that already exist are updated in place (for example, when a magnitude is reviewed). Files are only rewritten when something changed, so quiet runs make no commit.
+
+The **Archive** panel browses these files. You can pick the source and year, filter earthquakes by magnitude, see counts per month, and show the records on the map with dashed outlines. Everything in it is labelled as a historical record, not current activity.
+
+**Backfill:** on GitHub, open Actions → *Collect hazard history* → *Run workflow* and set `days` to `365`. Locally, run `node tools/collect-history.mjs --days 365`. The workflow needs *Settings → Actions → Workflow permissions* set to **Read and write** so it can commit.
+
 ## Project layout
 
 ```
