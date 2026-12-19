@@ -66,8 +66,8 @@ export const openPhilippineEvents = () => volcanoes.filter((v) => openEvents.has
 function glyphSVG(active, size = 26) {
   const sev = SEVERITY.moderate;
   return active
-    ? `<svg width="${size}" height="${size}" viewBox="0 0 26 26"><path d="M13 4 23.5 22h-21z" fill="${sev.color}" stroke="#13201b" stroke-width="1.4" stroke-linejoin="round"/><circle cx="13" cy="15.5" r="2.4" fill="#13201b"/></svg>`
-    : `<svg width="${size}" height="${size}" viewBox="0 0 26 26"><path d="M13 5.5 22.5 22h-19z" fill="#f3efe5" stroke="#13201b" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+    ? `<svg width="${size}" height="${size}" viewBox="0 0 26 26"><path d="M13 4 23.5 22h-21z" fill="none" stroke="#f3efe5" stroke-width="4" stroke-linejoin="round"/><path d="M13 4 23.5 22h-21z" fill="${sev.color}" stroke="#13201b" stroke-width="1.4" stroke-linejoin="round"/><circle cx="13" cy="15.5" r="2.4" fill="#13201b"/></svg>`
+    : `<svg width="${size}" height="${size}" viewBox="0 0 26 26"><path d="M13 5.5 22.5 22h-19z" fill="none" stroke="#f3efe5" stroke-width="4" stroke-linejoin="round"/><path d="M13 5.5 22.5 22h-19z" fill="#6b5e4e" stroke="#13201b" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.2 11.5h5.6" stroke="#f3efe5" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>`;
 }
 
 function draw() {
