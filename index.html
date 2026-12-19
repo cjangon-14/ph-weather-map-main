@@ -2,74 +2,175 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>RescuePH — Real-Time Hazard Monitoring</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>RescuePH — Philippine Weather &amp; Hazard Field Station</title>
+  <meta name="description" content="RescuePH brings weather, earthquakes, volcanoes, tropical cyclones and other hazard information for the Philippines onto one map, with sources and timestamps shown for every layer." />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
 
-  <!-- Google Fonts - Modern font stack -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-
-  <!-- App styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
-
-  <style>
-    /* quick safety to ensure autocomplete dropdown sits above map tiles */
-    .suggestions { position: absolute; z-index: 10002; max-height: 280px; overflow:auto; }
-  </style>
 </head>
 <body>
+  <a class="skip-link" href="#map">Skip to map</a>
 
-  <!-- NEW: SIDE ICON DOCK -->
-  <div id="sideDock">
-    <button id="btnHazards" class="dock-btn">🌋</button>
-    <button id="btnWeather" class="dock-btn">🌦</button>
-  </div>
-
-  <!-- NEW: DRAWER PANEL (CONTENT WILL COME LATER) -->
-  <div id="drawerPanel">
-    <div id="drawerContent">
-      <!-- panel content goes here later -->
-    </div>
-  </div>
-
-  <header class="app-header">
-    <div class="header-content">
-      <div class="title-wrap">
-        <h1>RescuePH</h1>
-        <span class="subtitle">Real-Time Hazard Monitoring</span>
-      </div>
-      <div class="controls">
-        <div class="search-container">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input id="citySearch" class="search" placeholder="Search city or municipality..." autocomplete="off" />
-          <div id="suggestions" class="suggestions hidden"></div>
-        </div>
-
-        <button id="clearBtn" class="btn-secondary">Clear</button>
+  <!-- ===== Masthead ===== -->
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 1.5v5M20 33.5v5M1.5 20h5M33.5 20h5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.5 27.5c3-1.2 5-4.6 7.2-8.6 1.3-2.4 2.6-4.9 4.3-4.9s3 2.5 4.3 4.9c2.2 4 4.2 7.4 7.2 8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12.5 27.5c2-1 3.3-3.1 4.8-5.6M27.5 27.5c-2-1-3.3-3.1-4.8-5.6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+        <circle cx="20" cy="20" r="1.8" fill="var(--signal)"/>
+      </svg>
+      <div class="brand-text">
+        <span class="wordmark">Rescue<em>PH</em></span>
+        <span class="brand-sub">Field Station · Philippine Hazard Monitor</span>
       </div>
     </div>
+
+    <div class="search" role="search">
+      <label for="search" class="visually-hidden">Search places, provinces or volcanoes</label>
+      <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search 1,628 cities &amp; municipalities, provinces, volcanoes"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+
+    <div class="masthead-meta">
+      <div class="clock" aria-label="Philippine Standard Time"><span class="clock-label">PHT</span> <time id="clock" class="mono">--:--</time></div>
+      <div id="net" class="net" role="status" aria-live="polite"><span class="net-dot"></span><span class="net-label">Online</span></div>
+    </div>
+    <button class="masthead-search-toggle icon-btn" type="button" aria-label="Search" data-action="toggle-search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    </button>
   </header>
 
+  <!-- ===== Instrument rail / mobile tab bar ===== -->
+  <nav class="rail" aria-label="Panels">
+    <button class="rail-btn" type="button" data-panel="layers" aria-controls="drawer" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Layers</span>
+    </button>
+    <button class="rail-btn" type="button" data-panel="weather" aria-controls="drawer" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-weather"/></svg><span>Weather</span>
+    </button>
+    <button class="rail-btn" type="button" data-panel="hazards" aria-controls="drawer" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-hazard"/></svg><span>Hazards</span><b class="rail-badge" id="hazard-badge" hidden></b>
+    </button>
+    <button class="rail-btn" type="button" data-panel="saved" aria-controls="drawer" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Saved</span>
+    </button>
+    <button class="rail-btn" type="button" data-panel="sources" aria-controls="drawer" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Sources</span>
+    </button>
+  </nav>
 
-  <div id="map"></div>
+  <!-- ===== Drawer (left on desktop, bottom sheet on mobile) ===== -->
+  <aside id="drawer" class="sheet drawer" aria-labelledby="drawer-title" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <p class="sheet-kicker" id="drawer-kicker"></p>
+      <h2 class="sheet-title" id="drawer-title"></h2>
+      <button class="icon-btn sheet-close" type="button" data-action="close-drawer" aria-label="Close panel">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body" id="drawer-body"></div>
+  </aside>
 
-  <div id="loading" class="loading hidden">
-    <div class="spinner"></div>
-    <div id="loadingText">Loading weather...</div>
+  <!-- ===== Map ===== -->
+  <main id="map" class="map" tabindex="0" aria-label="Interactive map of the Philippines"></main>
+
+  <!-- ===== Dossier (selected item detail) ===== -->
+  <aside id="dossier" class="sheet dossier" aria-labelledby="dossier-title" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <p class="sheet-kicker" id="dossier-kicker"></p>
+      <h2 class="sheet-title" id="dossier-title"></h2>
+      <div class="sheet-actions" id="dossier-actions"></div>
+      <button class="icon-btn sheet-close" type="button" data-action="close-dossier" aria-label="Close details">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body" id="dossier-body"></div>
+  </aside>
+
+  <!-- ===== Map HUD ===== -->
+  <div class="hud" aria-hidden="false">
+    <div class="hud-readout mono" id="readout" aria-hidden="true">—</div>
+    <details class="legend" id="legend">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Map key</summary>
+      <div class="legend-body" id="legend-body"></div>
+    </details>
   </div>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- ===== Feed status strip ===== -->
+  <footer class="feedbar" aria-label="Data feed status">
+    <span class="feedbar-label">Feeds</span>
+    <ul class="feedbar-list" id="feedbar"></ul>
+  </footer>
 
-  <!-- App script -->
-  <script src="script.js"></script>
+  <div class="offline-banner" id="offline-banner" role="status" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg>
+    <span>Offline — showing the last data saved on this device. Timestamps show its age.</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <noscript><p class="noscript">RescuePH needs JavaScript to draw the map and load data feeds.</p></noscript>
+
+  <!-- ===== Icon system (monoline, 24px grid, 1.5 stroke) ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M4.5 12 2.5 13 12 18l9.5-5-2-1"/><path d="M4.5 17 2.5 18 12 23l9.5-5-2-1" opacity=".55"/></g></symbol>
+      <symbol id="i-weather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2v1.6M2 8.5h1.6M3.9 3.9 5 5M13.1 3.9 12 5"/><path d="M8 20h10.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1A3 3 0 0 0 8 20z"/></g></symbol>
+      <symbol id="i-hazard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 20.5H2z"/><path d="M12 9.5v5.5M12 17.6v.2"/></g></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></g></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><path d="M7 9h2M11.5 9H17M7 12h2M11.5 12H17M7 15h2M11.5 15H17"/></g></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></g></symbol>
+      <symbol id="i-offline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8" fill="currentColor"/><path d="M3 3l18 18"/></g></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></g></symbol>
+      <!-- Hazard glyphs -->
+      <symbol id="i-quake" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 11 3-14 2.5 11 1.5-3h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-volcano" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 9.5h6l6.5 11z"/><path d="M10 6.5c.5-1.5 1.5-2 2-3.5M14 6c.6-.8 1.6-1 2-2"/></g></symbol>
+      <symbol id="i-cyclone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4C12 5 15 3 19.5 3M12 14.6c0 4.4-3 6.4-7.5 6.4"/></g></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.5 0 3-6 7.5-6 3 0 3.5 3 2 4.5 3 0 4-2.5 4-5 2.5 2 3.5 6.5 6.5 6.5"/><path d="M2 19.5c1.7 0 2.5-1 4-1s2.3 1 4 1 2.5-1 4-1 2.3 1 4 1 2.3-1 4-1"/></g></symbol>
+      <symbol id="i-flood" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6.5 9v4.5M17.5 9v4.5"/><path d="M2 16c1.7 0 2.5-1 4-1s2.3 1 4 1 2.5-1 4-1 2.3 1 4 1 2.3-1 4-1M2 20c1.7 0 2.5-1 4-1s2.3 1 4 1 2.5-1 4-1 2.3 1 4 1 2.3-1 4-1"/></g></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" opacity=".6"/><path d="M12 12 18.4 5.6"/></g></symbol>
+      <symbol id="i-boundary" viewBox="0 0 24 24"><path d="M4 6.5 9 3.5l6 3 5-2.5V17l-5 3-6-3-5 2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2.6 2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18M8 3v18M16 3v18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-station" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="13" r="4"/><path d="M12 9V2.5M12 2.5l4.5 2M12 5l3.5 1.6"/></g></symbol>
+      <!-- Weather condition glyphs -->
+      <symbol id="w-clear-day" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="16" cy="16" r="5.5"/><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1"/></g></symbol>
+      <symbol id="w-clear-night" viewBox="0 0 32 32"><path d="M20.5 5.5A10.5 10.5 0 1 0 26.5 22 8.5 8.5 0 0 1 20.5 5.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="w-partly-day" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v2M4.5 13h2M6.7 7.7l1.4 1.4M17.3 7.7l-1.4 1.4"/><path d="M8.3 15a4 4 0 0 1 7.6-3.2"/><path d="M10 26h13a4.5 4.5 0 0 0 .4-9 6.5 6.5 0 0 0-12.4 1.4A3.8 3.8 0 0 0 10 26z"/></g></symbol>
+      <symbol id="w-partly-night" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6A6.5 6.5 0 0 0 6 13a6 6 0 0 0 1.8 3.4"/><path d="M10 26h13a4.5 4.5 0 0 0 .4-9 6.5 6.5 0 0 0-12.4 1.4A3.8 3.8 0 0 0 10 26z"/></g></symbol>
+      <symbol id="w-cloudy" viewBox="0 0 32 32"><path d="M8.5 25h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 25z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="w-overcast" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 25h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 25z"/><path d="M12 9.2A6 6 0 0 1 22.6 8" opacity=".55"/></g></symbol>
+      <symbol id="w-fog" viewBox="0 0 32 32"><path d="M5 11h22M3 16h20M7 21h22M5 26h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="w-drizzle" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 19h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 19z"/><path d="M11 23v.5M16 25v.5M21 23v.5M13.5 28v.5M18.5 28v.5"/></g></symbol>
+      <symbol id="w-rain" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 19h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 19z"/><path d="M11.5 22.5l-1.5 4M16.5 22.5l-1.5 4M21.5 22.5l-1.5 4"/></g></symbol>
+      <symbol id="w-heavy-rain" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 17h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 17z"/><path d="M10.5 20.5l-2 5M15 20.5l-2.5 6.5M19.5 20.5l-2.5 6.5M24 20.5l-2 5"/></g></symbol>
+      <symbol id="w-showers" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v1.6M3.5 11.5h1.6M5.1 7.6l1.1 1.1"/><path d="M6.2 14.6a3.5 3.5 0 0 1 5.6-3.8"/><path d="M10 21h13a4.5 4.5 0 0 0 .4-9 6.5 6.5 0 0 0-12.4 1.4A3.8 3.8 0 0 0 10 21z"/><path d="M13.5 24l-1.3 3.5M18.5 24l-1.3 3.5"/></g></symbol>
+      <symbol id="w-thunder" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 19h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 19z"/><path d="M16.5 20.5 13.5 25h4l-2.5 4.5"/></g></symbol>
+      <symbol id="w-snow" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 19h15a5 5 0 0 0 .5-10 7.5 7.5 0 0 0-14.3 1.6A4.3 4.3 0 0 0 8.5 19z"/><path d="M12 23.5v4M10 25.5h4M20 23.5v4M18 25.5h4"/></g></symbol>
+    </defs>
+  </svg>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "RescuePH — Philippine Weather & Hazard Field Station",
+  "short_name": "RescuePH",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#13201b",
+  "theme_color": "#13201b",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
