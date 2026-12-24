@@ -1273,5 +1273,6 @@
 {"id":"us7000u694","t":"2026-12-15T02:25:40.376Z","m":4.7,"mt":"mb","d":77.804,"la":5.4061,"lo":125.3333,"place":"14 km W of Sarangani, Philippines","tsunami":0,"status":"reviewed","sig":340,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u694"},
 {"id":"us7000u6bq","t":"2026-12-15T13:01:21.038Z","m":4.7,"mt":"mb","d":10.769,"la":5.446,"lo":125.4266,"place":"6 km NW of Sarangani, Philippines","tsunami":0,"status":"reviewed","sig":340,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bq"},
 {"id":"us7000u6br","t":"2026-12-15T13:11:51.274Z","m":4.9,"mt":"mb","d":53.597,"la":5.6486,"lo":125.4073,"place":"3 km WNW of Nuing, Philippines","tsunami":0,"status":"reviewed","sig":369,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6br"},
-{"id":"us7000u6iq","t":"2026-12-16T11:51:36.872Z","m":4.9,"mt":"mb","d":10,"la":8.7919,"lo":126.5443,"place":"27 km E of Marihatag, Philippines","tsunami":0,"status":"reviewed","sig":369,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq"}
+{"id":"us7000u6iq","t":"2026-12-16T11:51:36.872Z","m":4.9,"mt":"mb","d":10,"la":8.7919,"lo":126.5443,"place":"27 km E of Marihatag, Philippines","tsunami":0,"status":"reviewed","sig":369,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq"},
+{"id":"us7000u8bk","t":"2026-12-24T14:37:12.397Z","m":5.3,"mt":"mww","d":114.925,"la":5.6923,"lo":126.344,"place":"76 km SSE of Pondaguitan, Philippines","tsunami":0,"status":"reviewed","sig":434,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bk"}
 ]
