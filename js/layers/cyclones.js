@@ -119,12 +119,18 @@ function draw() {
   });
 }
 
+/** Current storms, whether or not the map layer is on */
+export async function getStorms() {
+  const res = await fetchData(T.url, { key: "gdacs-tc", ttl: T.cacheTtl, persist: true, timeout: 25000 });
+  return { ...res, storms: parse(res.data) };
+}
+
 async function load() {
   if (!enabled) return;
   updateFeed("cyclones", { state: "loading" });
   try {
-    const res = await fetchData(T.url, { key: "gdacs-tc", ttl: T.cacheTtl, persist: true, timeout: 25000 });
-    storms = parse(res.data);
+    const res = await getStorms();
+    storms = res.storms;
     draw();
     reportResult("cyclones", res, {
       count: storms.length,

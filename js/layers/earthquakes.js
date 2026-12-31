@@ -49,6 +49,16 @@ export function normalise(f) {
   };
 }
 
+/** Every M2.5+ event around a point, whatever the map's filters are set to */
+export async function getQuakesNear(lat, lon, days, radiusKm) {
+  const p = new URLSearchParams({
+    format: "geojson", starttime: new Date(Date.now() - days * 864e5).toISOString().slice(0, 19), minmagnitude: 2.5,
+    latitude: lat.toFixed(3), longitude: lon.toFixed(3), maxradiuskm: radiusKm, orderby: "time", limit: 2000,
+  });
+  const res = await fetchData(`${C.url}?${p}`, { key: `usgs-near:${lat.toFixed(2)},${lon.toFixed(2)}`, ttl: C.cacheTtl, persist: true });
+  return { ...res, quakes: (res.data?.features || []).map(normalise) };
+}
+
 async function load({ force = false } = {}) {
   if (!enabled) return;
   updateFeed("earthquakes", { state: "loading" });

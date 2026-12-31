@@ -5,11 +5,13 @@ import { isSaved, toggleSaved } from "../data/saved.js";
 import { loadProvinceReadings, setSelectedPlace, readings } from "../layers/weather.js";
 import { highlightProvince, clearHighlight } from "../layers/boundaries.js";
 import { flyTo, fitBounds, map } from "../map.js";
-import { openDossier, h, icon, section, stateBox, skeleton, externalLink, badge, currentDossier } from "./panels.js";
+import { openDossier, h, icon, section, stateBox, skeleton, externalLink, badge, currentDossier, toast } from "./panels.js";
 import { renderChart, renderTable } from "./chart.js";
 import { rd } from "../layers/earthquakes.js";
 import { timePHT, dateTimePHT, dayShort, datePHT, ago, coord, compass, num, temp } from "../core/format.js";
 import { emitEvent } from "../core/store.js";
+import { placeSlug } from "../core/nearby.js";
+import { renderNearby } from "./nearby-hazards.js";
 
 function saveButton(item) {
   const b = h("button", { class: "btn btn-quiet", type: "button" });
@@ -20,6 +22,23 @@ function saveButton(item) {
   };
   sync();
   b.addEventListener("click", () => { toggleSaved(item); sync(); });
+  return b;
+}
+
+/* The address bar follows the open town, so it can be bookmarked or shared */
+const setPlaceLink = (place) => history.replaceState(history.state, "", place ? `#place=${placeSlug(place)}` : location.pathname + location.search);
+
+function shareButton(place) {
+  const b = h("button", { class: "btn btn-quiet", type: "button" }, icon("i-external"), "Share");
+  b.addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}#place=${placeSlug(place)}`;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try { return await navigator.share({ title: `${place.name}, ${place.province} · RescuePH`, url }); }
+      catch (err) { if (err.name === "AbortError") return; } // otherwise fall back to copying
+    }
+    try { await navigator.clipboard.writeText(url); toast(`Link to ${place.name} copied.`); }
+    catch { toast("Couldn't copy. The link is in the address bar."); }
+  });
   return b;
 }
 
@@ -38,23 +57,27 @@ export function showPlace(place, { fly = true } = {}) {
     key: place.id,
     kicker: `${place.type} · ${place.province}${place.region ? " · " + place.region : ""}`,
     title: place.name,
-    actions: [saveButton({ id: place.id, kind: "place", name: place.name, sub: `${place.type} · ${place.province}`, lat: place.lat, lon: place.lon }), provBtn],
-    onClose: () => { setSelectedPlace(null); clearHighlight(); },
+    actions: [saveButton({ id: place.id, kind: "place", name: place.name, sub: `${place.type} · ${place.province}`, lat: place.lat, lon: place.lon }), shareButton(place), provBtn],
+    onClose: () => { setSelectedPlace(null); clearHighlight(); setPlaceLink(null); },
     render(body) {
+      setPlaceLink(place);
       const now = h("div", {}, skeleton(4));
+      const near = h("div");
+      const readouts = h("div");
       const outlook = h("div");
       const hist = h("div");
       const cross = h("div");
       body.append(
         h("p", { class: "feed-line" }, badge("model", "Model"), h("span", {}, coord(place.lat, place.lon)), h("span", {}, "Open-Meteo")),
-        now, outlook, hist, cross,
+        now, near, readouts, outlook, hist, cross,
       );
       let alive = true;
+      renderNearby(near, place, () => alive);
 
       getDetail(place.lat, place.lon).then((d) => {
         if (!alive) return;
         setSelectedPlace(place, d.current);
-        renderNow(now, d, place);
+        renderNow(now, readouts, d, place);
         renderOutlook(outlook, d);
         renderHistory(hist, place);
         if (owmKey()) renderOwm(cross, place);
@@ -68,7 +91,7 @@ export function showPlace(place, { fly = true } = {}) {
   });
 }
 
-function renderNow(el, d, place) {
+function renderNow(el, readouts, d, place) {
   const c = d.current, wx = describe(c.code, c.isDay), today = d.today;
   el.replaceChildren(
     h("div", { class: "hero" },
@@ -80,6 +103,8 @@ function renderNow(el, d, place) {
         h("span", {}, `Fetched ${ago(d.fetchedAt)}`),
         d.stale ? h("span", { style: "color:#9a5a12" }, "Saved copy — source unreachable") : null),
     ),
+  );
+  readouts.replaceChildren(section("Conditions", "Now · model",
     h("dl", { class: "readouts" },
       rd("Humidity", num(c.humidity), "%"),
       h("div", {}, h("dt", {}, "Wind"), h("dd", { html: `${windArrow(c.windDir)}${num(c.wind)}<small>km/h ${compass(c.windDir)}</small>` })),
@@ -93,7 +118,7 @@ function renderNow(el, d, place) {
       rd("Sunset", today?.sunset ? timePHT(today.sunset).replace(" PHT", "") : "—"),
     ),
     h("p", { class: "fine" }, `Model grid point ${num(d.gridLat, 2)}°, ${num(d.gridLon, 2)}° — values describe the area around ${place.name}, not a weather station. Forecast rain amounts are modelled estimates.`),
-  );
+  ));
 }
 
 function renderOutlook(el, d) {

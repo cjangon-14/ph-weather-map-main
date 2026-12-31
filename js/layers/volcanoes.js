@@ -39,6 +39,7 @@ function loadReference() {
   return refLoaded;
 }
 export const ensureVolcanoes = loadReference;
+export const getVolcanoes = loadReference;
 
 async function loadEonet() {
   try {
@@ -58,6 +59,9 @@ async function loadEonet() {
     throw err;
   }
 }
+
+/** Checks which volcanoes have an open activity report; read them with activity() */
+export const refreshActivity = loadEonet;
 
 const SOURCE_NAMES = { SIVolcano: "Smithsonian GVP report", EO: "NASA Earth Observatory", GDACS: "GDACS", ReliefWeb: "ReliefWeb", CEMS: "Copernicus EMS" };
 export const activity = (v) => openEvents.get(v.number) || null;

@@ -14,6 +14,8 @@ Live site: https://cjangon-14.github.io/ph-weather-map-main/
 |---|---|---|---|
 | Weather plots | Station-model markers (cloud cover, wind barb, present weather, temperature) at one reference point per province. You can load every town in a province with one request. | [Open-Meteo](https://open-meteo.com/) forecast API | model |
 | Place dossier | Current conditions, rain in the past and next 24 h, sunrise and sunset, and a 4-day outlook | Open-Meteo | model |
+| What's near a town | Earthquakes from the past 7 days (M2.5+ within 300 km, M6+ within 600 km), volcanoes within 100 km, and active storms, each with distance and direction. Storms show how close the forecast track comes. It ignores the map's filters, and a source that can't be reached is shown as unknown, not as "nothing nearby". | USGS, Smithsonian GVP + NASA EONET, GDACS | live + reference |
+| Links to a town | The address bar follows the open town, for example `#place=baguio-city,benguet`. **Share** copies the link or opens the phone's share menu. | local data | static |
 | Weather history | 30-day, 90-day and 1-year charts of temperature, humidity, rainfall and wind, each with a table view | Open-Meteo archive (ERA5 reanalysis, about 6 days behind) | historical |
 | Radar | Latest past precipitation frame. Philippine coverage is partial. | [RainViewer](https://www.rainviewer.com/api.html) | live |
 | Earthquakes | Events in a Philippine bounding box. Filters: M2.5, M4 or M5 and up, over 1, 7 or 30 days. Includes depth class, review status and age shading. | [USGS FDSN](https://earthquake.usgs.gov/fdsnws/event/1/) | live |
@@ -52,6 +54,14 @@ Then open http://localhost:8766/. Any static server works. `tools/serve.py` send
 The service worker does not register on `localhost` unless you add `?sw=1`. That keeps development reloads fresh.
 
 Debug flag: `?tc=all` shows tropical cyclones in every basin and lifts the map bounds. It is useful for checking the cyclone layer when no storm is near the Philippines.
+
+## Tests
+
+Needs Node 22 or newer and nothing to install. They cover distances, directions, which events are listed, storm tracks, and that every town has its own link.
+
+```powershell
+node --test tests/
+```
 
 ## Rebuilding the data
 

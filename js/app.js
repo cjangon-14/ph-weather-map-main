@@ -2,7 +2,8 @@
 import { prefs } from "./core/net.js";
 import { onEvent, getFeed } from "./core/store.js";
 import { map, setBasemap } from "./map.js";
-import { loadPlaces } from "./data/places.js";
+import { loadPlaces, places } from "./data/places.js";
+import { findBySlug } from "./core/nearby.js";
 import { initLayers, setLayer, isOn } from "./layers/registry.js";
 import { showPlace, showProvince } from "./ui/place-dossier.js";
 import { showVolcano, ensureVolcanoes } from "./layers/volcanoes.js";
@@ -40,13 +41,22 @@ function syncBadge() {
 }
 onEvent("hazards-updated", syncBadge);
 
+/* Links: #place=baguio-city,benguet or #panel=hazards */
+function openLink() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get("panel")) openPanel(hash.get("panel"));
+  if (!hash.has("place")) return;
+  const place = findBySlug(places, hash.get("place"));
+  if (place) showPlace(place);
+  else toast("That link doesn't match a town. Try searching for it.");
+}
+
 /* Start */
 loadPlaces().then(() => {
   initLayers();
   ensureVolcanoes();
-  // deep links: #place=…, #panel=…
-  const hash = new URLSearchParams(location.hash.slice(1));
-  if (hash.get("panel")) openPanel(hash.get("panel"));
+  openLink();
+  window.addEventListener("hashchange", openLink);
 }).catch((err) => {
   console.error(err);
   toast("The place index failed to load. Search is unavailable.");
